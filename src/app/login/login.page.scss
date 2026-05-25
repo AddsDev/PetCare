@@ -1,0 +1,71 @@
+/* Estilos generales del contenedor principal */
+ion-content {
+  display: flex;                  /* Usamos flexbox para organizar */
+  flex-direction: column;         /* Colocamos los elementos en columna */
+  justify-content: center;        /* Centramos verticalmente */
+  padding: 20px;                  /* Espaciado interno */
+  background-color: #ffffff;      /* Fondo blanco limpio */
+}
+
+/* Sección del logo y título */
+.logo {
+  text-align: center;             /* Centramos todo el contenido */
+  margin-bottom: 30px;            /* Separación respecto a los inputs */
+
+  ion-icon {
+    font-size: 70px;              /* Tamaño grande para el ícono */
+    color: #2196f3;               /* Azul para las huellas */
+    background-color: #e0f7fa;    /* Fondo celeste circular */
+    border-radius: 50%;           /* Forma circular */
+    padding: 20px;                /* Espaciado interno dentro del círculo */
+    margin-bottom: 10px;          /* Separación respecto al título */
+  }
+
+  h1 {
+    color: #00bcd4;               /* Turquesa para el título */
+    margin: 5px 0;                /* Espaciado superior e inferior */
+    font-weight: bold;            /* Texto en negrita */
+    font-size: 28px;              /* Tamaño grande */
+  }
+
+  p {
+    font-size: 14px;              /* Texto más pequeño */
+    color: #777;                  /* Gris suave */
+    margin: 0;                    /* Sin márgenes adicionales */
+  }
+}
+
+/* Campos de entrada (correo y contraseña) */
+ion-item {
+  margin-bottom: 15px;            /* Separación entre cada input */
+  --highlight-color-focused: #00bcd4; /* Color turquesa al enfocar */
+}
+
+ion-label {
+  color: #555;                    /* Color gris para las etiquetas */
+}
+
+ion-input {
+  color: #333;                    /* Texto más oscuro dentro del input */
+}
+
+/* Botón principal de ingresar */
+ion-button {
+  margin-top: 20px;               /* Separación respecto a los inputs */
+  --background: #00bcd4;          /* Color turquesa personalizado */
+  --border-radius: 25px;          /* Bordes redondeados estilo pill */
+  font-weight: bold;              /* Texto en negrita */
+  text-transform: uppercase;      /* Texto en mayúsculas */
+  height: 45px;                   /* Altura uniforme */
+  letter-spacing: 1px;            /* Espaciado entre letras */
+}
+
+/* Enlace para entrar como invitado */
+.invitado {
+  text-align: center;             /* Centrado horizontal */
+  margin-top: 15px;               /* Separación respecto al botón */
+  color: orange;                  /* Color naranja */
+  font-weight: bold;              /* Texto en negrita */
+  cursor: pointer;                /* Cursor tipo mano al pasar */
+  font-size: 14px;                /* Tamaño de texto */
+}

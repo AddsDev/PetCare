@@ -1,0 +1,43 @@
+/* Contenedor principal */
+ion-content {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 20px;
+  background-color: #ffffff; /* Fondo blanco */
+}
+
+/* Logo y título */
+.logo {
+  text-align: center;
+  margin-bottom: 30px;
+
+  ion-icon {
+    font-size: 70px;              /* Ícono grande */
+    color: #2196f3;               /* Azul */
+    margin-bottom: 10px;
+  }
+
+  h1 {
+    color: #00bcd4;               /* Turquesa */
+    margin: 5px 0;
+    font-weight: bold;
+    font-size: 24px;
+  }
+
+  p {
+    font-size: 14px;
+    color: #777;                  /* Gris suave */
+    margin: 0;
+  }
+}
+
+/* Botones principales */
+ion-button {
+  margin-top: 15px;
+  --border-radius: 25px;          /* Bordes redondeados estilo pill */
+  font-weight: bold;
+  text-transform: uppercase;
+  height: 45px;
+  letter-spacing: 1px;
+}
