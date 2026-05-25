@@ -1,0 +1,33 @@
+<!-- contacto-rapido.page.html -->
+<ion-header>
+  <ion-toolbar color="primary">
+    <!-- Título de la página -->
+    <ion-title>Contacto Rápido</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <!-- Botón para llamar a urgencias -->
+  <ion-button expand="block" color="danger" (click)="llamarUrgencias()">
+    <ion-icon name="call" slot="start"></ion-icon>
+    Llamar Urgencias
+  </ion-button>
+
+  <!-- Botón para abrir WhatsApp -->
+  <ion-button expand="block" color="success" (click)="abrirWhatsApp()">
+    <ion-icon name="logo-whatsapp" slot="start"></ion-icon>
+    WhatsApp
+  </ion-button>
+
+  <!-- Botón para visitar página web -->
+  <ion-button expand="block" color="tertiary" (click)="abrirWeb()">
+    <ion-icon name="globe" slot="start"></ion-icon>
+    Visitar Web
+  </ion-button>
+
+  <!-- Botón para cancelar y volver -->
+  <ion-button expand="block" color="medium" (click)="cancelar()">
+    <ion-icon name="close" slot="start"></ion-icon>
+    Cancelar
+  </ion-button>
+</ion-content>

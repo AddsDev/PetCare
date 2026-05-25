@@ -1,0 +1,35 @@
+/* Estilos generales para la página de Contacto Rápido */
+ion-content {
+  --background: #f4f4f4; /* Fondo gris claro para diferenciar la sección */
+  padding: 16px;         /* Espaciado interno */
+}
+
+/* Estilos para los botones */
+ion-button {
+  margin-top: 12px;      /* Separación entre botones */
+  font-weight: bold;     /* Texto más marcado */
+  border-radius: 8px;    /* Bordes redondeados */
+}
+
+/* Íconos dentro de los botones */
+ion-icon {
+  font-size: 20px;       /* Tamaño uniforme para los íconos */
+  margin-right: 8px;     /* Espacio entre ícono y texto */
+}
+
+/* Personalización por color */
+ion-button[color="danger"] {
+  --background: #e53935; /* Rojo más intenso para urgencias */
+}
+
+ion-button[color="success"] {
+  --background: #25d366; /* Verde WhatsApp oficial */
+}
+
+ion-button[color="tertiary"] {
+  --background: #1e88e5; /* Azul para enlace web */
+}
+
+ion-button[color="medium"] {
+  --background: #757575; /* Gris para cancelar */
+}
