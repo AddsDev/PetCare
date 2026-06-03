@@ -1,42 +1,41 @@
 import { Component } from '@angular/core';
 import { Router } from '@angular/router';
+import { AuthService } from '../services/auth.service'; // <-- Ajusta la ruta según tu carpeta
 
-// Importamos explícitamente TODOS los componentes Ionic usados en el HTML
+// Importamos los componentes de Ionic (Añadimos IonInputPasswordToggle)
 import {
-  IonContent, IonItem, IonLabel, IonInput, IonButton, IonIcon
+  IonContent, IonItem, IonLabel, IonInput, IonButton, IonIcon, IonInputPasswordToggle
 } from '@ionic/angular/standalone';
 
-// Importamos FormsModule para que funcione [(ngModel)]
 import { FormsModule } from '@angular/forms';
 
 @Component({
   selector: 'app-login',
   templateUrl: './login.page.html',
   styleUrls: ['./login.page.scss'],
-  // Registramos los componentes y módulos que se usan en el HTML
   imports: [
     IonContent, IonItem, IonLabel, IonInput, IonButton, IonIcon,
-    FormsModule
+    IonInputPasswordToggle, FormsModule // <-- Añadido aquí
   ],
   standalone: true
 })
 export class LoginPage {
 
-  // ✅ Propiedades que se enlazan con [(ngModel)]
   email: string = '';
   password: string = '';
 
-  constructor(private router: Router) {}
+  constructor(private router: Router, private authService: AuthService) {}
 
-  // ✅ Método para ingresar con credenciales
+  // Al ingresar, guardamos los datos reactivamente
   ingresar() {
-    console.log('Correo:', this.email, 'Contraseña:', this.password);
-    // Aquí podrías poner lógica de autenticación real
+    const correoDestino = this.email.trim() ? this.email : 'adrian@ejemplo.com';
+    this.authService.login(correoDestino, 'Adrian Ruiz');
     this.router.navigate(['/home']);
   }
 
-  // ✅ Método para entrar como invitado
+  // Al entrar como invitado, reseteamos el estado
   entrarComoInvitado() {
+    this.authService.logout();
     this.router.navigate(['/home']);
   }
 }

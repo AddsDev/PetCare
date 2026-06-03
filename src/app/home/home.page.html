@@ -1,23 +1,89 @@
-<ion-content class="ion-padding">
+<ion-header>
+  <ion-toolbar>
 
-  <!-- Encabezado -->
-  <div class="logo">
-    <ion-icon name="paw" size="large"></ion-icon>
-    <h1>Bienvenido a PetCare</h1>
-    <p>Selecciona una opción para continuar</p>
+    <ion-buttons slot="start">
+      <ion-menu-button class="icono-menu"></ion-menu-button>
+    </ion-buttons>
+
+    <ion-title class="titulo-app">PetCare</ion-title>
+
+    <ion-buttons slot="end">
+      <div class="contenedor-perfil">
+        <img src="assets/icon/perfils.png" alt="Perfil" class="icono-perfil" />
+      </div>
+    </ion-buttons>
+
+  </ion-toolbar>
+</ion-header>
+<ion-content class="ion-padding contenido-home">
+
+  <div class="home-header">
+    <h2>Bienvenido a PetCare</h2>
+    <p>Todo lo que necesitas para tu mascota, en un solo lugar.</p>
+  </div>
+  <div class="home-grid">
+
+    <ion-card class="btn-home" (click)="irAMascotas()" (touchstart)="onPress($event)" (touchend)="onRelease($event)">
+      <div class="icono-circulo mascotas">
+        <ion-icon name="paw"></ion-icon>
+      </div>
+      <span>Mascotas</span>
+    </ion-card>
+
+    <ion-card class="btn-home" (click)="irACuidadores()" (touchstart)="onPress($event)" (touchend)="onRelease($event)">
+      <div class="icono-circulo cuidadores">
+        <ion-icon name="people-outline"></ion-icon>
+      </div>
+      <span>Cuidadores</span>
+    </ion-card>
+
+    <ion-card class="btn-home" (click)="irARazas()" (touchstart)="onPress($event)" (touchend)="onRelease($event)">
+      <div class="icono-circulo razas">
+        <ion-icon name="paw"></ion-icon>
+      </div>
+      <span>Razas</span>
+    </ion-card>
+
+    <ion-card class="btn-home" (click)="irATutoriales()" (touchstart)="onPress($event)" (touchend)="onRelease($event)">
+      <div class="icono-circulo tutoriales">
+        <ion-icon name="school-outline"></ion-icon>
+      </div>
+      <span>Tutoriales</span>
+    </ion-card>
+
   </div>
 
-  <!-- Botones principales -->
-  <ion-button expand="block" color="primary" (click)="irAMascotas()">
-    🐶 Mis Mascotas
-  </ion-button>
-
-  <ion-button expand="block" color="secondary" (click)="irACitas()">
-    📅 Citas Veterinarias
-  </ion-button>
-
-  <ion-button expand="block" color="tertiary" (click)="irAConfiguracion()">
-    ⚙️ Configuración
-  </ion-button>
-
+  <div class="contenedor-contacto">
+    <ion-button class="btn-contacto" (click)="irAContactoRapido()">
+      <ion-icon slot="start" name="flash"></ion-icon>
+      Contacto Rápido
+    </ion-button>
+  </div>
 </ion-content>
+<!----------barra de navegacion inferior (Footer / Pestañas) -------------->
+
+<ion-footer>
+  <ion-tab-bar slot="bottom">
+
+    <ion-tab-button routerLink="/home" routerLinkActive="tab-selected">
+      <ion-icon name="home"></ion-icon>
+      <ion-label>Home</ion-label>
+    </ion-tab-button>
+
+    <ion-tab-button routerLink="/mascotas" routerLinkActive="tab-selected">
+      <ion-icon name="paw"></ion-icon>
+      <ion-label>Pets</ion-label>
+    </ion-tab-button>
+
+    <ion-tab-button routerLink="/cuidadores" routerLinkActive="tab-selected">
+      <ion-icon name="add-circle-outline"></ion-icon>
+      <ion-label>Care</ion-label>
+    </ion-tab-button>
+
+    <ion-tab-button routerLink="/razas" routerLinkActive="tab-selected">
+      <ion-icon name="compass-outline"></ion-icon>
+      <ion-label>Explore</ion-label>
+    </ion-tab-button>
+
+  </ion-tab-bar>
+</ion-footer>

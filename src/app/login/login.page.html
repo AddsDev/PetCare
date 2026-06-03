@@ -1,30 +1,30 @@
 <ion-content class="ion-padding">
 
-  <!-- Logo y título -->
   <div class="logo">
-    <ion-icon name="paw" size="large" color="primary"></ion-icon>
+    <div class="icon-circle">
+      <img src="assets/img/huellas.png" alt="Logo PetCare" />
+    </div>
+
     <h1>PetCare</h1>
     <p>Tu asistente digital para el cuidado animal</p>
   </div>
 
-  <!-- Campo de correo -->
   <ion-item>
     <ion-label position="floating">Correo electrónico</ion-label>
     <ion-input type="email" [(ngModel)]="email"></ion-input>
   </ion-item>
 
-  <!-- Campo de contraseña -->
   <ion-item>
     <ion-label position="floating">Contraseña</ion-label>
-    <ion-input type="password" [(ngModel)]="password"></ion-input>
+    <ion-input type="password" [(ngModel)]="password">
+      <ion-input-password-toggle slot="end"></ion-input-password-toggle>
+    </ion-input>
   </ion-item>
 
-  <!-- Botón ingresar -->
-  <ion-button expand="block" color="primary" (click)="ingresar()">
+  <ion-button expand="block" (click)="ingresar()" class="btn-ingresar">
     Ingresar
   </ion-button>
 
-  <!-- Enlace invitado -->
   <p class="invitado" (click)="entrarComoInvitado()">Entrar como Invitado</p>
 
 </ion-content>

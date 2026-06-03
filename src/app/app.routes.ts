@@ -1,34 +1,56 @@
-import { Routes } from '@angular/router'; // Importa el tipo Routes para definir las rutas de la aplicación
+// IMPORTACIONES: Trae la interfaz Routes desde el núcleo del enrutador de Angular
+import { Routes } from '@angular/router';
 
-export const routes: Routes = [ // Exporta el arreglo de rutas que Angular usará
+// DEFINICIÓN DE RUTAS: Arreglo global que le dice a la app qué componente mostrar según la URL
+export const routes: Routes = [
   {
-    path: '', // Ruta raíz (cuando no se escribe nada en la URL)
-    loadComponent: () => import('./home/home.page') // Importa dinámicamente la página Home
-      .then(m => m.HomePage) // Carga el componente HomePage
+    path: '', // Ruta raíz: Cuando el usuario abre la aplicación por primera vez sin escribir nada en la URL
+    redirectTo: 'login', // Redirección automática: Envía al usuario directo a la pantalla de acceso
+    pathMatch: 'full' // Coincidencia exacta: Aplica la redirección solo si la ruta está completamente vacía
   },
   {
-    path: 'contacto-rapido', // Ruta accesible desde la URL /contacto-rapido
-    loadComponent: () => import('./contacto-rapido/contacto-rapido.page') // Importa dinámicamente la página Contacto Rápido
-      .then(m => m.ContactoRapidoPage) // Carga el componente ContactoRapidoPage
+    path: 'login', // Ruta de acceso para inicio de sesión
+    loadComponent: () => import('./login/login.page') // Carga perezosa (Lazy Loading): Carga el archivo solo cuando se visita la ruta
+      .then(m => m.LoginPage) // Extrae la clase del componente LoginPage una vez importado
   },
   {
-    path: 'login', // Ruta para la pantalla de Login
-    loadComponent: () => import('./login/login.page')
-      .then(m => m.LoginPage)
+    path: 'home', // Ruta del panel principal o tablero de la aplicación
+    loadComponent: () => import('./home/home.page') // Carga perezosa del componente Home
+      .then(m => m.HomePage)
   },
   {
-    path: 'mascotas', // Ruta para la pantalla de Mascotas
+    path: 'contacto-rapido', // Ruta para el botón de acción inmediata de emergencias o soporte
+    loadComponent: () => import('./contacto-rapido/contacto-rapido.page')
+      .then(m => m.ContactoRapidoPage)
+  },
+  {
+    path: 'mascotas', // Ruta para la gestión del listado de animales del usuario
     loadComponent: () => import('./mascotas/mascotas.page')
       .then(m => m.MascotasPage)
   },
   {
-    path: 'citas', // Ruta para la pantalla de Citas
+    path: 'citas', // Ruta para el control del calendario y citas veterinarias o estéticas
     loadComponent: () => import('./citas/citas.page')
       .then(m => m.CitasPage)
   },
   {
-    path: 'configuracion', // Ruta para la pantalla de Configuración
+    path: 'configuracion', // Ruta para los ajustes generales de la cuenta del usuario
     loadComponent: () => import('./configuracion/configuracion.page')
       .then(m => m.ConfiguracionPage)
+  },
+  {
+    path: 'cuidadores', // Ruta para el buscador o catálogo de profesionales de cuidado animal
+    loadComponent: () => import('./cuidadores/cuidadores.page')
+      .then( m => m.CuidadoresPage)
+  },
+  {
+    path: 'razas', // Ruta para la enciclopedia o biblioteca informativa sobre razas de mascotas
+    loadComponent: () => import('./razas/razas.page')
+      .then( m => m.RazasPage)
+  },
+  {
+    path: 'tutoriales', // Ruta para la sección educativa con guías paso a paso
+    loadComponent: () => import('./tutoriales/tutoriales.page')
+      .then( m => m.TutorialesPage)
   }
 ];

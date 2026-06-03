@@ -1,43 +1,281 @@
-/* Contenedor principal */
-ion-content {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  padding: 20px;
-  background-color: #ffffff; /* Fondo blanco */
+/* ====== Tipografía global ====== */
+ion-title, h2, p, ion-label {
+  font-family: 'Poppins', sans-serif; /* Fuente moderna igual al mockup */
 }
 
-/* Logo y título */
-.logo {
+/* ====== Estilos del encabezado ====== */
+/* ------------------------------------------------------------------------------------------- */
+
+/* Texto central PetCare */
+.titulo-app {
+  color: #00bcd4;                     /* Turquesa exacto del mockup */
+  font-family: 'Poppins', sans-serif;
+  font-weight: 600;                   /* Semi-bold */
+  font-size: 20px;
   text-align: center;
-  margin-bottom: 30px;
+  margin: 0 auto;
+}
 
-  ion-icon {
-    font-size: 70px;              /* Ícono grande */
-    color: #2196f3;               /* Azul */
-    margin-bottom: 10px;
-  }
+/* Barra superior */
+ion-toolbar {
+  --background: #fff;                 /* Fondo blanco */
+  border-bottom: 1px solid #ddd;      /* Línea inferior gris */
+  box-shadow: 0 2px 6px rgba(0,0,0,0.08); /* Sombra ligera */
+}
 
-  h1 {
-    color: #00bcd4;               /* Turquesa */
-    margin: 5px 0;
-    font-weight: bold;
-    font-size: 24px;
+/* Ícono menú hamburguesa */
+.icono-menu {
+  color: #333;                        /* Gris oscuro igual al mockup */
+  font-size: 26px;
+}
+
+/* Contenedor circular gris para el perfil */
+.contenedor-perfil {
+  width: 36px;
+  height: 36px;
+  background-color: #e0e0e0;          /* Gris claro del mockup */
+  border-radius: 50%;                 /* Forma circular */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Imagen del perfil dentro del círculo */
+.icono-perfil {
+  width: 20px;
+  height: 20px;
+  object-fit: contain;
+}
+
+/* ====== Fondo general del contenido ====== */
+/* ------------------------------------------------------------------------------------------- */
+
+/* Fondo gris suave igual al mockup — no blanco puro */
+.contenido-home {
+  --background: #F4F4F4;
+}
+
+/* ====== Mensaje de bienvenida ====== */
+/* ------------------------------------------------------------------------------------------- */
+.home-header {
+  text-align: left;
+  margin: 20px 0 16px 0;
+  padding: 0 4px;                     /* Pequeño ajuste lateral */
+
+  h2 {
+    font-family: 'Poppins', sans-serif;
+    font-weight: 700;                 /* Bold igual al mockup */
+    font-size: 22px;
+    color: #0f0f0f;
+    margin-bottom: 4px;
   }
 
   p {
-    font-size: 14px;
-    color: #777;                  /* Gris suave */
-    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    font-size: 13px;
+    color: #888;                      /* Gris más suave que antes */
   }
 }
 
-/* Botones principales */
-ion-button {
-  margin-top: 15px;
-  --border-radius: 25px;          /* Bordes redondeados estilo pill */
-  font-weight: bold;
-  text-transform: uppercase;
-  height: 45px;
-  letter-spacing: 1px;
+/* ====== Cuadrícula de botones ====== */
+/* ------------------------------------------------------------------------------------------- */
+.home-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;    /* Dos columnas iguales */
+  gap: 14px;
+  padding: 0;                        /* El padding lo maneja ion-padding del content */
 }
+
+/* Botón estilo tarjeta — sin borde, sombra suave como el mockup */
+.btn-home {
+  position: relative;               /* Necesario para ion-ripple-effect */
+  overflow: hidden;                 /* Recorta el efecto dentro de la card */
+  background-color: #fff;            /* Fondo blanco puro */
+  border: none;                      /* Sin borde — el mockup no lo tiene */
+  border-radius: 14px;               /* Bordes redondeados */
+  box-shadow: 0 2px 8px rgba(0,0,0,0.07); /* Sombra muy suave */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 24px 16px;
+  min-height: 130px;                 /* Altura mínima para cards uniformes */
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.25s ease;       /* Transición en el elemento base, no en el hover */
+}
+
+/* Efecto hover en escritorio y :active al tocar en móvil */
+.btn-home:hover,
+.btn-home:active {
+  transform: scale(1.05);                       /* Crece levemente */
+  box-shadow: 0 8px 20px rgba(0,0,0,0.15);      /* Sombra más pronunciada */
+  background-color: #f0fafa;                    /* Fondo turquesa muy suave */
+}
+/* ====== Círculo de ícono con fondo semitransparente ====== */
+/* ------------------------------------------------------------------------------------------- */
+/* En el mockup: círculo con color muy tenue de fondo + ícono del mismo color más oscuro */
+.icono-circulo {
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 10px;
+
+  ion-icon {
+    font-size: 28px;
+  }
+}
+
+/* Mascotas — turquesa tenue */
+.icono-circulo.mascotas {
+  background-color: rgba(0, 187, 212, 0.189); /* Turquesa muy suave */
+
+  ion-icon {
+    color: #00bcd4;                           /* Turquesa sólido */
+  }
+}
+
+/* Cuidadores — naranja/salmón tenue */
+.icono-circulo.cuidadores {
+  background-color: rgba(216, 120, 80, 0.12); /* Naranja muy suave */
+
+  ion-icon {
+    color: #d87850;                            /* Naranja/salmón del mockup */
+  }
+}
+
+/* Razas — turquesa tenue (igual a mascotas) */
+.icono-circulo.razas {
+  background-color: rgba(2, 63, 26, 0.12);
+
+  ion-icon {
+    color: #00bcd4;
+  }
+}
+
+/* Tutoriales — marrón/dorado tenue */
+.icono-circulo.tutoriales {
+  background-color: rgba(180, 130, 70, 0.12); /* Marrón muy suave */
+
+  ion-icon {
+    color: #b48246;                            /* Marrón/dorado del mockup */
+  }
+}
+
+/* Texto debajo del ícono */
+.btn-home span {
+  font-family: 'Poppins', sans-serif;
+  font-size: 14px;
+  font-weight: 600;                  /* Semi-bold como el mockup */
+  color: #222;
+}
+
+/* ====== Botón Contacto Rápido ====== */
+/* ------------------------------------------------------------------------------------------- */
+
+/* Contenedor que empuja el botón hacia la derecha */
+.contenedor-contacto {
+  display: flex;
+  justify-content: flex-end;        /* Alineado a la derecha */
+  padding: 20px 0 10px 0;
+}
+
+.btn-contacto {
+  --background: #F5A623;            /* Naranja/dorado del mockup */
+  --color: #090909;                 /* Texto negro */
+  --border-radius: 50px;            /* Píldora redondeada */
+  font-weight: 600;
+  font-family: 'Poppins', sans-serif;
+  font-size: 14px;
+  letter-spacing: 0.3px;
+  --padding-start: 20px;
+  --padding-end: 20px;
+  transition: all 0.2s ease;
+}
+.btn-contacto:active {
+  transform: scale(0.96);
+}
+/* ====== Íconos globales — sin color fijo para no pisar los tabs ====== */
+/* ------------------------------------------------------------------------------------------- */
+ion-icon {
+  stroke-width: 2px;                /* Trazo más definido */
+}
+/* Efecto ripple visible al tocar — turquesa */
+.btn-home ion-ripple-effect {
+  color: rgba(0, 188, 212, 0.3);    /* Turquesa semitransparente */
+}
+/* Efecto al tocar — card se hunde levemente */
+.btn-home:active {
+  transform: scale(0.97);           /* Se reduce levemente al tocar */
+  box-shadow: 0 1px 4px rgba(0,0,0,0.08); /* Sombra más suave */
+}
+
+
+/* ------------------------------------------------------------------------------------------- */
+/* ====== Barra de navegación inferior (Footer / Pestañas) ====== */
+/* ------------------------------------------------------------------------------------------- */
+
+ion-footer {
+  background-color: #ffffff;
+  border-top: 1px solid #eef1f6;      /* Línea gris sutil superior */
+}
+
+ion-tab-bar {
+  --background: #ffffff;
+  border-top: none;
+  height: 80px;                       /* Altura para que las pastillas respiren bien */
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  padding: 0 12px;
+}
+
+ion-tab-button {
+  /* Estilo base de los botones apagados (Inactivos) */
+  max-width: 90px;
+  height: 52px;
+  border-radius: 26px;                /* Esquinas ovaladas perfectas */
+  margin: 0 auto;
+  transition: all 0.25s ease-in-out;  /* Transición fluida al cambiar de opción */
+
+  ion-label {
+    font-family: 'Poppins', sans-serif !important;
+    font-size: 12px !important;
+    font-weight: 600 !important;
+    margin-top: 2px;
+    color: #707070 !important;         /* Texto gris cuando está inactivo */
+  }
+
+  ion-icon {
+    font-size: 24px;
+    color: #707070 !important;         /* Ícono gris cuando está inactivo */
+  }
+
+  /* ------------------------------------------------------------------------------------------- */
+  /* EFECTO HOVER (Opcional para cuando pases el mouse en el navegador) */
+  /* ------------------------------------------------------------------------------------------- */
+  &:hover {
+    background: #00bcd4;      /* Fondo turquesa muy tenue al pasar el cursor */
+  }
+
+  /* ------------------------------------------------------------------------------------------- */
+  /* ¡SOLUCIÓN CRÍTICA! PESTAÑA SELECCIONADA DETECTADA POR ANGULAR */
+  /* ------------------------------------------------------------------------------------------- */
+  &.tab-selected {
+    background: #00a6d4 !important;   /* Pinta el recuadro ovalado turquesa de tu marca */
+    box-shadow: 0 4px 12px rgba(14, 3, 3, 0.615); /* Sombra suave debajo del óvalo activo */
+
+    /* Cambiamos el color de los elementos internos a blanco para que resalten sobre el turquesa */
+    ion-icon {
+      color: #ffffff !important;
+    }
+
+    ion-label {
+      color: #ffffff !important;
+    }
+  }
+}
+/* ------------------------------------------------------------------------------------------- */
