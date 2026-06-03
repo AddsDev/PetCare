@@ -1,0 +1,223 @@
+/* ====== Barra de navegación inferior — Estilos del Footer ====== */
+:host ::ng-deep {
+  ion-tab-bar {
+    --background: #ffffff;
+    --border: 1px solid #eee;
+    height: 64px;
+  }
+
+  ion-tab-button {
+    --color: #aaaaaa;
+    --color-selected: #ffffff;
+    --background-selected: #00bcd4;
+    --ripple-color: transparent;
+  }
+
+  ion-tab-button[aria-selected="true"] {
+    --background: #00bcd4;
+    --color: #ffffff;
+    background-color: #00bcd4 !important;
+    border-radius: 50px;
+    margin: 8px 6px;
+
+    ion-icon, ion-label { color: #ffffff !important; }
+  }
+  ion-tab-bar ion-icon { font-size: 22px; }
+  ion-tab-bar ion-label { font-size: 11px; font-weight: 500; font-family: 'Poppins', sans-serif; }
+}
+
+/* ====== Menú Lateral Hamburguesa (Calibración exacta al Boceto) ====== */
+/* ------------------------------------------------------------------------------------------- */
+
+.menu-header {
+  padding: 32px 24px 24px 24px;
+  background-color: #dbf7f9; /* Color exacto turquesa pálido del mockup */
+  text-align: left;
+}
+
+.menu-avatar {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background-color: #ffffff; /* Círculo de fondo blanco puro */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 12px;
+
+  ion-icon {
+    font-size: 38px;
+    color: #0097a7; /* Color turquesa oscuro del icono del avatar */
+  }
+}
+
+.menu-nombre {
+  font-family: 'Poppins', sans-serif;
+  font-weight: 700;
+  font-size: 18px;
+  color: #1a2530; /* Tono oscuro elegante */
+  margin: 0 0 2px 0;
+}
+
+.menu-email {
+  font-family: 'Poppins', sans-serif;
+  font-size: 13px;
+  color: #7d8a99;
+  margin: 0;
+}
+
+ion-list {
+  padding: 0 !important; /* Retira espacios internos de la lista */
+}
+
+/* Estado Base Inactivo (Limpieza absoluta de cajas grises) */
+ion-item {
+  --padding-start: 24px;
+  --inner-padding-end: 24px;
+  font-family: 'Poppins', sans-serif;
+  font-size: 15px;
+  font-weight: 500;
+  height: 52px;
+  margin: 0 !important;          /* Sin márgenes para expandirse de lado a lado */
+  border-radius: 0 !important;    /* Forma rectangular perfecta que llena el ancho */
+
+  --color: #3a4754 !important;    /* Texto gris pizarra del diseño */
+  --background: #ffffff !important;
+
+  ion-icon {
+    color: #3a4754 !important;
+    font-size: 22px;
+    margin-right: 12px;
+  }
+
+  /* =================================================================
+    ELIMINACIÓN DE LOS HOVERS GRISES FANTASMAS
+    =================================================================
+    Con esto matamos las cajas grises molestas que salían al hacer clic
+    o arrastrar el cursor sobre las opciones.
+  */
+  --background-hover: transparent !important;
+  --background-activated: transparent !important;
+  --background-focused: transparent !important;
+  --ripple-color: transparent !important;
+}
+
+/* =================================================================
+  EFECTO DINÁMICO RECTANGULAR AL CAMBIAR DE RUTA
+  =================================================================
+  Cuando entres a '/mascotas', el efecto de 'Inicio' se apagará y se
+  encenderá en 'Mis Mascotas' de manera fluida y sincronizada.
+*/
+.item-activo {
+  --background: #dbf7f9 !important; /* Relleno turquesa suave de extremo a extremo */
+  --color: #00bcd4 !important;       /* El texto se ilumina a turquesa de marca */
+  font-weight: 600;
+
+  ion-icon {
+    color: #00bcd4 !important;       /* El icono se ilumina en perfecta sincronía */
+  }
+
+  ion-label {
+    color: #00bcd4 !important;
+  }
+}
+
+.menu-separador {
+  height: 24px;
+  background-color: #ffffff;
+}
+
+/* Clases de apoyo para los botones secundarios del fondo */
+.icono-gris { color: #8a99a8 !important; }
+.texto-gris { color: #8a99a8 !important; }
+/* ====== Menú Hamburguesa Lateral con Efecto Cápsula del Footer ====== */
+/* ------------------------------------------------------------------------------------------- */
+
+/* Estado Base Inactivo / En reposo (Texto plano y limpio) */
+ion-item {
+  --padding-start: 20px;
+  --inner-padding-end: 20px;
+  font-family: 'Poppins', sans-serif;
+  font-size: 15px;
+  font-weight: 500;
+  height: 50px;
+
+  /* ¡EFECTO PÍLDORA FLOTANTE! Crea el recuadro separado de los bordes */
+  margin: 6px 14px !important;
+  border-radius: 50px !important;
+  --border-radius: 50px !important;
+
+  /* Colores iniciales apagados */
+  --background: transparent !important;
+  --color: #555555 !important;
+
+  ion-icon {
+    color: #555555 !important;
+    font-size: 22px;
+    margin-right: 12px;
+    transition: color 0.2s ease-in-out;
+  }
+
+  ion-label {
+    color: #555555 !important;
+    transition: color 0.2s ease-in-out;
+  }
+
+  /* =================================================================
+    EL EFECTO DEL FOOTER (HOVER + SELECCIONADO)
+    =================================================================
+    Cuando pasas el cursor por encima O cuando la opción está activa,
+    aparece el recuadro turquesa y mutan el texto y el icono a la vez.
+  */
+  &:hover,
+  &.item-activo {
+    --background: #00bcd4 !important; /* Fondo de la cápsula turquesa */
+    --color: #ffffff !important;        /* El texto cambia a blanco (o el color que gustes) */
+
+    ion-icon {
+      color: #ffffff !important;        /* El ícono cambia a blanco en perfecta sincronía */
+    }
+
+    ion-label {
+      color: #ffffff !important;        /* La fuente cambia a blanco en perfecta sincronía */
+    }
+  }
+
+  /* Bloqueo absoluto de las molestas cajas grises nativas de Ionic */
+  --background-hover: transparent !important;
+  --background-activated: transparent !important;
+  --background-focused: transparent !important;
+  --ripple-color: transparent !important;
+}
+
+/* El resto del encabezado se mantiene limpio según tu boceto */
+.menu-header {
+  padding: 32px 24px 24px 24px;
+  background-color: #dbf7f9;
+  text-align: left;
+}
+
+.menu-avatar {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background-color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 12px;
+  ion-icon { font-size: 38px; color: #0097a7; }
+}
+
+.menu-nombre {
+  font-family: 'Poppins', sans-serif;
+  font-weight: 700;
+  font-size: 18px;
+  color: #1a2530;
+  margin: 0 0 2px 0;
+}
+
+.menu-email { font-family: 'Poppins', sans-serif; font-size: 13px; color: #7d8a99; margin: 0; }
+.menu-separador { height: 24px; background-color: #ffffff; }
+.icono-gris { color: #8a99a8 !important; }
+.texto-gris { color: #8a99a8 !important; }

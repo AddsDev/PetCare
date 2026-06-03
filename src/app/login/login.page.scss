@@ -1,24 +1,30 @@
-/* Estilos generales del contenedor principal */
+/* ====== Contenedor principal ====== */
 ion-content {
-  display: flex;                  /* Usamos flexbox para organizar */
-  flex-direction: column;         /* Colocamos los elementos en columna */
-  justify-content: center;        /* Centramos verticalmente */
-  padding: 20px;                  /* Espaciado interno */
-  background-color: #ffffff;      /* Fondo blanco limpio */
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 20px;
+  --background: #f9f9f99b;   /* Fondo gris súper suave */
 }
 
-/* Sección del logo y título */
+/* ====== Logo y título ====== */
 .logo {
   text-align: center;             /* Centramos todo el contenido */
   margin-bottom: 30px;            /* Separación respecto a los inputs */
 
-  ion-icon {
-    font-size: 70px;              /* Tamaño grande para el ícono */
-    color: #2196f3;               /* Azul para las huellas */
-    background-color: #e0f7fa;    /* Fondo celeste circular */
+  .icon-circle {
+    background-color: #00bcd4;    /* Turquesa */
     border-radius: 50%;           /* Forma circular */
-    padding: 20px;                /* Espaciado interno dentro del círculo */
+    padding: 20px;                /* Espaciado interno */
+    display: inline-flex;         /* Centrado del contenido */
+    align-items: center;
+    justify-content: center;
     margin-bottom: 10px;          /* Separación respecto al título */
+  }
+
+  .icon-circle img {
+    width: 60px;                  /* Tamaño del logo PNG */
+    height: 60px;
   }
 
   h1 {
@@ -35,7 +41,7 @@ ion-content {
   }
 }
 
-/* Campos de entrada (correo y contraseña) */
+/* ====== Campos de entrada ====== */
 ion-item {
   margin-bottom: 15px;            /* Separación entre cada input */
   --highlight-color-focused: #00bcd4; /* Color turquesa al enfocar */
@@ -49,7 +55,26 @@ ion-input {
   color: #333;                    /* Texto más oscuro dentro del input */
 }
 
-/* Botón principal de ingresar */
+/* ====== Ícono de contraseña ====== */
+ion-icon {
+  font-size: 20px;                /* Tamaño del ícono */
+  color: #423c3c;                 /* Color gris oscuro */
+  cursor: pointer;                /* Cursor tipo mano */
+}
+
+/* ====== Quitar ícono por defecto en inputs de tipo password ====== */
+.no-default-icon {
+  --padding-end: 0;               /* elimina espacio reservado */
+  --show-clear-button: none;      /* oculta botón/ícono automático */
+}
+
+/* Refuerzo global: aplica a todos los ion-input de tipo password */
+ion-input[type=password] {
+  --show-clear-button: none;
+  --padding-end: 0;
+}
+
+/* ====== Botón principal de ingresar ====== */
 ion-button {
   margin-top: 20px;               /* Separación respecto a los inputs */
   --background: #00bcd4;          /* Color turquesa personalizado */
@@ -60,12 +85,36 @@ ion-button {
   letter-spacing: 1px;            /* Espaciado entre letras */
 }
 
-/* Enlace para entrar como invitado */
+/* ====== Enlace para entrar como invitado ====== */
 .invitado {
   text-align: center;             /* Centrado horizontal */
   margin-top: 15px;               /* Separación respecto al botón */
   color: orange;                  /* Color naranja */
   font-weight: bold;              /* Texto en negrita */
-  cursor: pointer;                /* Cursor tipo mano al pasar */
+  cursor: pointer;                /* Cursor tipo mano */
   font-size: 14px;                /* Tamaño de texto */
+}
+
+/* ====== Ajustes responsivos ====== */
+@media (max-width: 600px) {
+  .icon-circle img {
+    width: 40px;
+    height: 40px;
+  }
+
+  h1 {
+    font-size: 22px;
+  }
+
+  ion-button {
+    height: 40px;
+    font-size: 14px;
+  }
+}
+/* =================================================================
+   FIX CRÍTICO: ANULAR OJO FANTASMA DEL NAVEGADOR
+   ================================================================= */
+input::-ms-reveal,
+input::-ms-clear {
+  display: none !important;
 }
