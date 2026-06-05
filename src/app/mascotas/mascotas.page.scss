@@ -1,13 +1,10 @@
-/* Contenedor principal */
-ion-content {
-  background-color: #ffffff;
-  padding: 20px;
+.mascotas-page {
+  --background: linear-gradient(180deg, #f6fdff 0%, #ffffff 100%);
 }
 
-/* Logo y título */
 .logo {
   text-align: center;
-  margin-bottom: 30px;
+  margin-bottom: 28px;
 
   ion-icon {
     font-size: 70px;
@@ -17,19 +14,43 @@ ion-content {
 
   h1 {
     color: #00bcd4;
-    font-weight: bold;
+    font-weight: 700;
     font-size: 24px;
+    margin-bottom: 8px;
   }
 
   p {
-    color: #777;
+    color: #66757f;
     font-size: 14px;
   }
 }
 
-/* Botón */
 ion-button {
   --border-radius: 25px;
-  font-weight: bold;
+  font-weight: 700;
   text-transform: uppercase;
+}
+
+.form-card,
+.lista-card {
+  margin-top: 18px;
+  padding: 18px;
+  border-radius: 24px;
+  background: #ffffff;
+  box-shadow: 0 14px 36px rgba(0, 146, 163, 0.12);
+}
+
+.form-card {
+  display: grid;
+  gap: 10px;
+}
+
+ion-item {
+  --border-radius: 16px;
+  --background: #f7fbfc;
+  margin-bottom: 4px;
+}
+
+ion-note {
+  margin: -2px 8px 4px;
 }
