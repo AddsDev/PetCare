@@ -32,4 +32,14 @@ export class MascotasService extends BaseLocalStorageService<Mascota> {
   constructor(storage: BrowserStorageService) {
     super(storage, 'petcare.mascotas', MASCOTAS_MOCK);
   }
+
+  createMascota(data: Omit<Mascota, 'id'>): Mascota {
+    const mascota: Mascota = {
+      id: `mas-${crypto.randomUUID()}`,
+      ...data
+    };
+
+    this.add(mascota);
+    return mascota;
+  }
 }

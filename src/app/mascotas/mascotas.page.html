@@ -1,17 +1,62 @@
-<ion-content class="ion-padding">
+<ion-content class="ion-padding mascotas-page">
   <div class="logo">
     <ion-icon name="paw" size="large"></ion-icon>
     <h1>Mis Mascotas</h1>
     <p>Administra la información de tus animales</p>
   </div>
 
-  <ion-button expand="block" color="primary">
-    ➕ Agregar Mascota
+  <ion-button expand="block" color="primary" (click)="toggleFormulario()">
+    {{ mostrarFormulario ? 'Cancelar registro' : '➕ Agregar Mascota' }}
   </ion-button>
 
-  <ion-list>
-    @for (mascota of mascotas; track mascota.id) {
+  @if (mostrarFormulario) {
+  <form [formGroup]="mascotaForm" (ngSubmit)="guardarMascota()" class="form-card">
     <ion-item>
+      <ion-label position="stacked">Nombre</ion-label>
+      <ion-input formControlName="nombre" type="text"></ion-input>
+    </ion-item>
+    @if (campoInvalido('nombre')) {
+    <ion-note color="danger">Ingresa un nombre valido de 2 a 40 caracteres.</ion-note>
+    }
+
+    <ion-item>
+      <ion-label position="stacked">Especie</ion-label>
+      <ion-select formControlName="especie" interface="popover">
+        <ion-select-option value="Perro">Perro</ion-select-option>
+        <ion-select-option value="Gato">Gato</ion-select-option>
+        <ion-select-option value="Ave">Ave</ion-select-option>
+        <ion-select-option value="Otro">Otro</ion-select-option>
+      </ion-select>
+    </ion-item>
+    @if (campoInvalido('especie')) {
+    <ion-note color="danger">Selecciona una especie.</ion-note>
+    }
+
+    <ion-item>
+      <ion-label position="stacked">Raza</ion-label>
+      <ion-input formControlName="raza" type="text"></ion-input>
+    </ion-item>
+    @if (campoInvalido('raza')) {
+    <ion-note color="danger">La raza es obligatoria y debe tener al menos 2 caracteres.</ion-note>
+    }
+
+    <ion-item>
+      <ion-label position="stacked">Edad</ion-label>
+      <ion-input formControlName="edad" type="number" min="0" max="30"></ion-input>
+    </ion-item>
+    @if (campoInvalido('edad')) {
+    <ion-note color="danger">Ingresa una edad valida entre 0 y 30 años.</ion-note>
+    }
+
+    <ion-button expand="block" type="submit" color="success">
+      Guardar Mascota
+    </ion-button>
+  </form>
+  }
+
+  <ion-list class="lista-card">
+    @for (mascota of mascotas; track mascota.id) {
+    <ion-item [routerLink]="['/mascotas', mascota.id]" detail="true">
       <ion-label>
         <h2>{{ mascota.nombre }} · {{ mascota.raza }}</h2>
         <p>{{ mascota.especie }} · {{ mascota.edad }} años · {{ mascota.propietario }}</p>

@@ -31,6 +31,12 @@ export const routes: Routes = [
       .then(m => m.MascotasPage)
   },
   {
+    path: 'mascotas/:id',
+    canActivate: [authGuard],
+    loadComponent: () => import('./mascota-detalle/mascota-detalle.page')
+      .then(m => m.MascotaDetallePage)
+  },
+  {
     path: 'citas', // Ruta para el control del calendario y citas veterinarias o estéticas
     canActivate: [authGuard],
     loadComponent: () => import('./citas/citas.page')

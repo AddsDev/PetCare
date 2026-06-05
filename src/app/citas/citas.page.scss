@@ -1,6 +1,5 @@
-ion-content {
-  background-color: #ffffff;
-  padding: 20px;
+.citas-page {
+  --background: linear-gradient(180deg, #fffaf3 0%, #ffffff 100%);
 }
 
 .logo {
@@ -9,14 +8,15 @@ ion-content {
 
   ion-icon {
     font-size: 70px;
-    color: #673ab7; /* Morado para diferenciar */
+    color: #f59e0b;
     margin-bottom: 10px;
   }
 
   h1 {
-    color: #673ab7;
-    font-weight: bold;
+    color: #b45309;
+    font-weight: 700;
     font-size: 24px;
+    margin-bottom: 8px;
   }
 
   p {
@@ -27,6 +27,54 @@ ion-content {
 
 ion-button {
   --border-radius: 25px;
-  font-weight: bold;
+  font-weight: 700;
   text-transform: uppercase;
+}
+
+.lista-card,
+.form-card {
+  margin-top: 18px;
+  padding: 18px;
+  border-radius: 24px;
+  background: #ffffff;
+  box-shadow: 0 14px 36px rgba(180, 83, 9, 0.12);
+}
+
+.form-card {
+  display: grid;
+  gap: 10px;
+}
+
+.modal-content {
+  --background: #fffdf8;
+}
+
+.modal-header {
+  margin-bottom: 20px;
+
+  h2 {
+    margin: 0 0 6px;
+    color: #7c2d12;
+  }
+
+  p {
+    margin: 0;
+    color: #7a6d66;
+  }
+}
+
+ion-item {
+  --border-radius: 16px;
+  --background: #fff7ed;
+  margin-bottom: 4px;
+}
+
+ion-note {
+  margin: -2px 8px 4px;
+}
+
+.acciones-formulario {
+  display: grid;
+  gap: 10px;
+  margin-top: 8px;
 }

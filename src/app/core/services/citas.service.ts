@@ -8,7 +8,7 @@ const CITAS_MOCK: Cita[] = [
   {
     id: 'cit-1',
     mascotaId: 'mas-1',
-    fecha: '2026-06-10 09:00',
+    fecha: '2026-06-10T09:00',
     motivo: 'Vacunacion anual',
     profesional: 'Dra. Camila Torres',
     estado: 'Confirmada'
@@ -16,7 +16,7 @@ const CITAS_MOCK: Cita[] = [
   {
     id: 'cit-2',
     mascotaId: 'mas-2',
-    fecha: '2026-06-14 15:30',
+    fecha: '2026-06-14T15:30',
     motivo: 'Revision general',
     profesional: 'Dr. Mateo Perez',
     estado: 'Programada'
@@ -29,5 +29,22 @@ const CITAS_MOCK: Cita[] = [
 export class CitasService extends BaseLocalStorageService<Cita> {
   constructor(storage: BrowserStorageService) {
     super(storage, 'petcare.citas', CITAS_MOCK);
+  }
+
+  getSortedByDate(): Cita[] {
+    return [...this.getAll()].sort(
+      (first, second) => new Date(first.fecha).getTime() - new Date(second.fecha).getTime()
+    );
+  }
+
+  createCita(data: Omit<Cita, 'id' | 'estado'>): Cita {
+    const cita: Cita = {
+      id: `cit-${crypto.randomUUID()}`,
+      estado: 'Programada',
+      ...data
+    };
+
+    this.add(cita);
+    return cita;
   }
 }

@@ -1,0 +1,42 @@
+<ion-content class="ion-padding detalle-page">
+  <ion-button fill="clear" routerLink="/mascotas" class="volver-btn">
+    <ion-icon slot="start" name="arrow-back-outline"></ion-icon>
+    Volver a mascotas
+  </ion-button>
+
+  @if (mascota) {
+  <ion-card class="detalle-card">
+    <ion-card-content>
+      <div class="detalle-header">
+        <ion-icon name="paw"></ion-icon>
+        <div>
+          <h1>{{ mascota.nombre }}</h1>
+          <p>{{ mascota.especie }} · {{ mascota.raza }}</p>
+        </div>
+      </div>
+
+      <div class="detalle-grid">
+        <div>
+          <span>Edad</span>
+          <strong>{{ mascota.edad }} años</strong>
+        </div>
+        <div>
+          <span>Propietario</span>
+          <strong>{{ mascota.propietario }}</strong>
+        </div>
+      </div>
+
+      <div class="detalle-notas">
+        <span>Notas</span>
+        <p>{{ mascota.notas || 'Sin observaciones registradas.' }}</p>
+      </div>
+    </ion-card-content>
+  </ion-card>
+  } @else {
+  <div class="estado-vacio">
+    <ion-icon name="alert-circle-outline"></ion-icon>
+    <h2>Mascota no encontrada</h2>
+    <p>No pudimos encontrar el registro solicitado.</p>
+  </div>
+  }
+</ion-content>
