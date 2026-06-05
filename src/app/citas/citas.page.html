@@ -8,4 +8,15 @@
   <ion-button expand="block" color="secondary">
     ➕ Nueva Cita
   </ion-button>
+
+  <ion-list>
+    @for (cita of citas; track cita.id) {
+    <ion-item>
+      <ion-label>
+        <h2>{{ cita.motivo }}</h2>
+        <p>{{ cita.fecha }} · {{ cita.profesional }} · {{ cita.estado }}</p>
+      </ion-label>
+    </ion-item>
+    }
+  </ion-list>
 </ion-content>

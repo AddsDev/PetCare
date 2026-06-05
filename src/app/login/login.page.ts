@@ -35,7 +35,7 @@ export class LoginPage {
 
   // Al entrar como invitado, reseteamos el estado
   entrarComoInvitado() {
-    this.authService.logout();
+    this.authService.continueAsGuest();
     this.router.navigate(['/home']);
   }
 }
