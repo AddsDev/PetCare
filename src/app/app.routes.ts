@@ -1,5 +1,6 @@
 // IMPORTACIONES: Trae la interfaz Routes desde el núcleo del enrutador de Angular
 import { Routes } from '@angular/router';
+import { authGuard } from './core/guards/auth.guard';
 
 // DEFINICIÓN DE RUTAS: Arreglo global que le dice a la app qué componente mostrar según la URL
 export const routes: Routes = [
@@ -25,16 +26,19 @@ export const routes: Routes = [
   },
   {
     path: 'mascotas', // Ruta para la gestión del listado de animales del usuario
+    canActivate: [authGuard],
     loadComponent: () => import('./mascotas/mascotas.page')
       .then(m => m.MascotasPage)
   },
   {
     path: 'citas', // Ruta para el control del calendario y citas veterinarias o estéticas
+    canActivate: [authGuard],
     loadComponent: () => import('./citas/citas.page')
       .then(m => m.CitasPage)
   },
   {
     path: 'configuracion', // Ruta para los ajustes generales de la cuenta del usuario
+    canActivate: [authGuard],
     loadComponent: () => import('./configuracion/configuracion.page')
       .then(m => m.ConfiguracionPage)
   },

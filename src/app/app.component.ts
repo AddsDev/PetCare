@@ -2,9 +2,10 @@ import { Component, OnInit, OnDestroy } from '@angular/core'; // <-- Importamos 
 import { Router, RouterLink } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { IonApp, IonRouterOutlet, IonMenu, IonHeader, IonToolbar,
-  IonContent, IonList, IonItem, IonIcon, IonLabel, MenuController, IonMenuButton
+  IonContent, IonList, IonItem, IonIcon, IonLabel, MenuController
 } from '@ionic/angular/standalone';
 import { AuthService, Usuario } from './services/auth.service'; // <-- Importa el servicio y la interfaz
+import { AuthSession } from './core/models/auth-session.model';
 import { Subscription } from 'rxjs';
 
 @Component({
@@ -14,12 +15,13 @@ import { Subscription } from 'rxjs';
   standalone: true,
   imports: [
     CommonModule, IonApp, IonRouterOutlet, IonMenu, IonHeader, IonToolbar,
-    IonContent, IonList, IonItem, IonIcon, IonLabel, RouterLink, IonMenuButton
+    IonContent, IonList, IonItem, IonIcon, IonLabel, RouterLink
   ]
 })
 export class AppComponent implements OnInit, OnDestroy { // <-- Implementamos el ciclo de vida
 
   usuarioLogueado: Usuario | null = null; // Variable que usará tu HTML en el @if
+  sesionActual: AuthSession | null = null;
   private authSub!: Subscription;
 
   // Inyectamos el AuthService
@@ -31,8 +33,9 @@ export class AppComponent implements OnInit, OnDestroy { // <-- Implementamos el
 
   ngOnInit() {
     // ¡Oídos atentos! Nos suscribimos al canal de autenticación
-    this.authSub = this.authService.usuario$.subscribe(user => {
-      this.usuarioLogueado = user;
+    this.authSub = this.authService.session$.subscribe(session => {
+      this.sesionActual = session;
+      this.usuarioLogueado = session.usuario;
     });
   }
 
@@ -52,5 +55,9 @@ export class AppComponent implements OnInit, OnDestroy { // <-- Implementamos el
 
   cerrarMenu() {
     this.menuCtrl.close();
+  }
+
+  esInvitado(): boolean {
+    return this.sesionActual?.tipo === 'guest';
   }
 }

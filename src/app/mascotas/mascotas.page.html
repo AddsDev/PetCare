@@ -8,4 +8,15 @@
   <ion-button expand="block" color="primary">
     ➕ Agregar Mascota
   </ion-button>
+
+  <ion-list>
+    @for (mascota of mascotas; track mascota.id) {
+    <ion-item>
+      <ion-label>
+        <h2>{{ mascota.nombre }} · {{ mascota.raza }}</h2>
+        <p>{{ mascota.especie }} · {{ mascota.edad }} años · {{ mascota.propietario }}</p>
+      </ion-label>
+    </ion-item>
+    }
+  </ion-list>
 </ion-content>
